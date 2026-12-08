@@ -1,0 +1,7 @@
+{"id":"evt-01","timestamp":"2026-01-01T12:00:00Z","host":"dev-01","user":"demo","outcome":"failure"}
+{"id":"evt-02","timestamp":"2026-01-01T12:01:00Z","host":"dev-01","user":"demo","outcome":"failure"}
+{"id":"evt-03","timestamp":"2026-01-01T12:02:00Z","host":"dev-01","user":"demo","outcome":"failure"}
+{"id":"evt-04","timestamp":"2026-01-01T12:03:00Z","host":"dev-01","user":"demo","outcome":"success"}
+{"id":"evt-05","timestamp":"2026-01-01T12:04:00Z","host":"dev-02","user":"demo","outcome":"failure"}
+{"id":"evt-06","timestamp":"2026-01-01T12:05:00Z","host":"dev-02","user":"demo","outcome":"success"}
+{"id":"evt-03","timestamp":"2026-01-01T12:02:00Z","host":"dev-01","user":"demo","outcome":"failure"}
