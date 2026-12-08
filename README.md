@@ -1,10 +1,10 @@
 # SOC Sentinel
 
-Laboratório defensivo com Wazuh e uma ferramenta de triagem de alertas de autenticação. A triagem reúne falhas seguidas de sucesso para o mesmo host e usuário, guarda as evidências e explica a prioridade. O experimento de ML no NSL-KDD tem avaliação própria.
+Laboratório defensivo com Wazuh e uma ferramenta de triagem feita com ML(random-forest) de alertas de autenticação. A triagem reúne falhas seguidas de sucesso para o mesmo host e usuário, guarda as evidências e explica a prioridade.
 
 ## Demo de triagem
 
-Requer Python 3.14. Na raiz do projeto, rode:
+Use Python 3.14. Na raiz do projeto, rode:
 
 ```text
 python ML/triage.py demo/auth-events.jsonl
@@ -27,7 +27,7 @@ docker compose -f docker-compose.yml -f ../../compose.loopback.yml up -d
 docker compose -f docker-compose.yml -f ../../compose.loopback.yml ps
 ```
 
-Use a configuração apenas numa estação de laboratório. Troque as [credenciais padrão de todos os componentes aplicáveis](https://documentation.wazuh.com/current/deployment-options/docker/changing-default-password.html) antes de cadastrar agentes ou importar dados. Mantenha os arquivos de credenciais e chaves na cópia local ignorada em `wazuh/upstream/`. Cadastre um agente no dashboard e confirme que está ativo antes do teste. O endereço do Manager deve ser alcançável pelo agente dentro do laboratório. Com o bind de loopback isso pressupõe que o agente rode no próprio host e consiga alcançar as portas locais. O Compose e a instalação precisam ser validados no host Docker que será usado na demo.
+Use a configuração apenas em uma estação de laboratório. Troque as [credenciais padrão de todos os componentes aplicáveis](https://documentation.wazuh.com/current/deployment-options/docker/changing-default-password.html) antes de cadastrar agentes ou importar dados. Mantenha os arquivos de credenciais e chaves na cópia local ignorada em `wazuh/upstream/`. Cadastre um agente no dashboard e confirme que está ativo antes do teste. O endereço do Manager deve ser alcançável pelo agente dentro do laboratório. Com o bind de loopback isso pressupõe que o agente rode no próprio host e consiga alcançar as portas locais. O Compose e a instalação precisam ser validados no host Docker que será usado na demo.
 
 ### Resumo do indexador
 
@@ -83,22 +83,9 @@ No [novo treino com o NSL-KDD](ML/output/metrics.md), o Random Forest com limiar
 
 O NSL-KDD é um benchmark histórico. Os atributos do modelo diferem dos campos dos alertas Wazuh. Para testar ML na fila de triagem, o próximo experimento precisa de dados rotulados com atributos disponíveis no fluxo real, avaliação por tempo ou família e comparação com a regra sob o mesmo orçamento de alertas.
 
-## Verificações
+---
 
-### Teste de integração no Fedora
-
-Com o agente e o Manager Wazuh 4.14.11, foram enviadas ao journal do Fedora
-cinco mensagens simuladas de autenticação SSH. O Manager registrou cinco
-alertas. A triagem reuniu três falhas seguidas de sucesso para o mesmo usuário
-em um caso com quatro evidências. O sucesso isolado do usuário de controle
-não abriu caso. Os quatro alertas da sequência também foram conferidos no
-Dashboard. Os sete testes automatizados passaram no Fedora.
-
-```text
-python -m unittest discover -s tests -v
-```
-
-O workflow [Checks](.github/workflows/checks.yml) roda testes, auditoria de dependências e Gitleaks ao publicar o código no GitHub. As dependências diretas estão fixadas. Para registrar também as transitivas do ambiente usado na apresentação, exporte `python -m pip freeze` após instalar e validar as dependências numa venv limpa.
+O workflow [Checks](.github/workflows/checks.yml) roda testes, auditoria de dependências e Gitleaks ao publicar o código no GitHub. As dependências diretas estão fixadas.
 
 ## Licença
 
