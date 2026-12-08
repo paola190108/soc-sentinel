@@ -211,27 +211,6 @@ def main() -> None:
         json.dumps(saida, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
-    # ---- tabela em markdown para colar no README ----
-    linhas = [
-        "| Modelo | Threshold | Acurácia | Precisão | Recall | F1 | ROC-AUC | AP |",
-        "|---|---|---|---|---|---|---|---|",
-    ]
-    nomes = {
-        "random_forest": "Random Forest (threshold do treino)",
-        "random_forest_threshold_0.5": "Random Forest (0,5)",
-        "regressao_logistica_threshold_0.5": "Regressão logística (0,5)",
-        "regressao_logistica_threshold_treino": "Regressão logística (threshold do treino)",
-    }
-    for chave, m in resultados.items():
-        linhas.append(
-            f"| {nomes[chave]} | {m['threshold']} | {m['acuracia']:.1%} | "
-            f"{m['precisao']:.1%} | {m['recall']:.1%} | {m['f1']:.3f} | "
-            f"{m['roc_auc']:.3f} | {m['average_precision']:.3f} |"
-        )
-    linhas += ["", "| Grupo (KDDTest+) | Registros | Classificados corretamente |", "|---|---|---|"]
-    for nome, g in {**por_categoria, **grupos}.items():
-        linhas.append(f"| {nome} | {g['n']} | {g['detectados']:.1%} |")
-    (OUT_DIR / "metrics.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
 
     # ---- gráficos ----
     cm = confusion_matrix(y_te, pred_te)
