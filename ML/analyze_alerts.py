@@ -1,5 +1,3 @@
-"""Resume os alertas do Wazuh Indexer por nível, regra, agente e técnica."""
-
 from __future__ import annotations
 
 import argparse
